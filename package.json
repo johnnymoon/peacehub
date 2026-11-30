@@ -1,0 +1,17 @@
+{
+  "name": "peace-knowledge-hub",
+  "version": "3.8.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client && npm install --prefix cewers",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "start": "npm start --prefix server",
+    "dev:cewers": "npm run dev --prefix cewers",
+    "build:cewers": "npm run build --prefix cewers",
+    "dev:all": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\" \"npm run dev --prefix cewers\"",
+    "seed:northcentral": "npm run seed-northcentral-demo --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

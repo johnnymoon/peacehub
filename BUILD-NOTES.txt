@@ -1,0 +1,59 @@
+Initial MVP build. Modular structure supports later additions: AI summarisation, full LGA data, enhanced user administration, comments, notifications, richer search, object storage and expanded analytics.
+
+
+VERSION 2.0 – Administration and Access Control
+- User Management, organisation-scoped user administration, role assignment, account activation and password reset.
+- Roles & Permissions with built-in roles and configurable custom roles.
+- API permission middleware and audit logging.
+- Built-in role definitions are seeded automatically when the API starts.
+
+VERSION 3.0 ADMINISTRATION AND DESIGN UPDATE
+- Added organisation profile and member administration screens.
+- Added invitation, activation and forgotten-password recovery routes.
+- Added SMTP configuration examples; set credentials in server/.env (never commit them).
+- Added role content-category restrictions and category approval responsibilities.
+- Added administrative participation, contribution, user activity and audit reporting.
+- Removed Contribute and Organisations directory links from the left navigation and removed the WORKSPACE label.
+- Removed the NORTH-CENTRAL NIGERIA label from the dashboard header; kept four dashboard statistic cards in one desktop row.
+- Install server dependencies again because nodemailer is a new dependency.
+
+CEWERS companion application added in this iteration:
+- Separate React frontend: /cewers (Vite port 5174)
+- Shared Node/Express API and MongoDB Atlas database with Knowledge Hub
+- Shared Hub users, organisations, roles, permissions, settings, activities and audit logs
+- CEWERS-specific application memberships and workflows, without changing Hub role assignments
+- Run `npm run init-cewers --prefix server` against the same MongoDB database before first CEWERS use
+- Run `npm install --prefix cewers` then `npm run dev:cewers`; or `npm run dev:all` for all services
+- See CEWERS-README.md for the setup guide and current production limitations
+
+
+FEEDBACK IMPLEMENTATION UPDATE (HUB)
+- Dashboard homepage feature slider and two-column news/quick-link layout.
+- Google News RSS aggregation with a seven-day filter and user-contributed news items.
+- News capture available to users with dashboard.view; image initials fallback.
+- Peace Action CRUD for authorised roles, detail page, list/map and state filter.
+- Peace Actor detail page; profile link and access-group header display.
+- Clickable community activity, grouped Admin navigation, logout retained for all roles.
+- Published Knowledge Repository content is readable by any authenticated user; pending records remain restricted.
+- Organisation Administrators receive actions.manage during database initialization; action edits/deletes are organisation-scoped.
+- Added NewsItem collection and date index to init-db script.
+
+Verification performed in this build session:
+- Node syntax checks passed for server source and scripts.
+- TypeScript JSX transpilation/parsing passed for Hub and CEWERS JSX source files.
+- Full Vite production build and live MongoDB/RSS/SMTP integration were not completed because dependency installation timed out in this environment. Install dependencies and run npm run build --prefix client before deployment.
+
+
+PUBLIC LANDING PAGE UPDATE (NOVEMBER 2026)
+- Root route `/` is now a full-screen public landing page and does not use the authenticated sidebar/topbar shell.
+- `/login` remains the sign-in route. After sign-in, users can open `/dashboard`; the Dashboard retains its community activity and statistics.
+- Home is intentionally not listed in the authenticated dashboard navigation.
+- Landing slider images are loaded from Wikimedia Commons source URLs. Ensure client devices have internet access; source links and license credits are included in the landing page and THIRD-PARTY-ASSETS.md.
+
+Version 3.2: No init-db script is required. News Management is restricted to System Administrator accounts. Google News import requires server internet access.
+
+
+VERSION 3.5.3 – PEACE ACTION EVIDENCE UPLOAD FIX
+- Added the missing evidence file picker and selected-file management to the Hub Peace Action form.
+- Submit evidence as multipart FormData to the existing API upload route.
+- Evidence links use the configured backend server URL.

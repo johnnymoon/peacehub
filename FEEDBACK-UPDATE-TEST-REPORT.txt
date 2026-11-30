@@ -1,0 +1,37 @@
+HUB FEEDBACK UPDATE — BUILD VERIFICATION
+
+Included:
+- Separate authenticated Home page with slider, recent news list, quick links.
+- Dashboard news capture for users with dashboard.view; the capture form is on Dashboard, not Home.
+- Google News RSS aggregation and seven-day date filter; fallback to user-contributed news if RSS is unavailable.
+- Colored source-initial thumbnail fallback.
+- Peace Action create/edit/delete UI for authorised users; detail page, list/map views and state filter.
+- Peace Actor detail route and clickable names.
+- Profile route, profile avatar links, role/group display in top header.
+- Clickable dashboard activity feed.
+- Federal Government of Nigeria coat-of-arms image link and attribution note.
+- Admin navigation grouping, logout remains in shared layout for every role.
+- Published Knowledge Repository content available to all authenticated Hub users.
+- Organisation Administrator actions.manage permission migration, scoped to own organisation.
+- NewsItem collection/index added to database initialization.
+
+Checks:
+- Node syntax checks passed for server/src and server/scripts JavaScript.
+- TypeScript transpilation/parser check passed for Hub and CEWERS JSX source.
+- RSS parser smoke test passed with a sample item.
+
+Not verified in this environment:
+- Vite production build: dependency installation timed out, so run `npm install --prefix client` and `npm run build --prefix client` locally.
+- Live MongoDB Atlas connection, live Google News RSS response, actual image delivery and user workflows.
+- Please run `npm run init-db --prefix server` once against the existing database; the initialization script is non-destructive and creates the newsitems collection/index and adds actions.manage to the Organisation Administrator role.
+
+PUBLIC LANDING PAGE CHANGE (NOVEMBER 2026)
+- Root route `/` renders a public, full-width landing page outside the authenticated Layout shell.
+- `/login` remains the explicit sign-in page; landing page presents sign-in access before authentication.
+- Authenticated users with dashboard permission are routed to `/dashboard` after sign-in; users without dashboard permission are routed to `/repository`.
+- Home is removed from the authenticated sidebar navigation; Dashboard remains in the navigation for permitted users.
+- Dashboard component and its key statistics/community activity feed were left in place.
+- Slider now uses three source-linked conflict-affected community photographs from Akpanta, Benue State (Wikimedia Commons).
+- Latest conflict/peace news (seven-day feed), colored source initials/image thumbnails and platform links are retained below the full-width hero.
+- JSX syntax transpilation checks passed for main.jsx, Pages.jsx, Layout.jsx, Login.jsx and Auth.jsx.
+- Full Vite production build not run in this environment because project dependencies are not installed here. Wikimedia images are loaded remotely and require internet access on client devices.

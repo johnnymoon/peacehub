@@ -1,0 +1,20 @@
+CEWERS build validation
+=======================
+
+Passed:
+- Node.js syntax checks for all server/src and server/scripts JavaScript files.
+- TypeScript transpile parsing for all 15 frontend JavaScript/JSX files (Hub and CEWERS).
+- JSON parsing for all package.json files.
+- Project archive excludes .env, node_modules, and uploaded files.
+
+Not completed in this build environment:
+- npm dependency installation (the npm install attempt timed out).
+- Vite production build.
+- Live MongoDB Atlas initialization/integration test.
+- SMTP, cloud object storage, and end-to-end browser workflow tests.
+
+Run these checks after installation in the target environment:
+1. npm run install:all
+2. npm run init-cewers --prefix server
+3. npm run dev:all
+4. Test each CEWERS role and report/response/peace-action workflow.

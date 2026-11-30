@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Nigeria national coat of arms inspired emblem">
+ <g stroke="#174b35" stroke-width="3" stroke-linejoin="round">
+  <path fill="#174b35" d="M64 8 84 18 107 20 98 43 103 61 88 85 64 104 40 85 25 61 30 43 21 20 44 18Z"/>
+  <path fill="#fff" d="M64 27 84 37 79 62 64 78 49 62 44 37Z"/>
+  <path fill="#111" d="M64 37 75 43 72 59 64 67 56 59 53 43Z"/>
+  <path fill="#fff" d="M64 8 53 20 64 16 75 20Z"/>
+  <path fill="#174b35" d="M22 30 8 17 11 43 25 57 34 52 30 41Z"/><path fill="#174b35" d="M106 30 120 17 117 43 103 57 94 52 98 41Z"/>
+  <path fill="#fff" d="M13 14 5 8 7 22 19 32 24 25Z"/><path fill="#fff" d="M115 14 123 8 121 22 109 32 104 25Z"/>
+  <path fill="#174b35" d="M64 102 52 118 64 113 76 118Z"/>
+ </g><text x="64" y="127" font-family="Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="#174b35">NIGERIA</text>
+</svg>

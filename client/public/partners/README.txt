@@ -1,0 +1,1 @@
+Partner logos cropped from the image supplied by the user in this conversation. No external logo assets were substituted.\n
